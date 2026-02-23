@@ -49,7 +49,7 @@
 
 ---
 
-## 💡 K3s 대비 Standard K8s 전환의 기술적 의의 (면접 포인트)
+## 💡 K3s 대비 Standard K8s 전환의 기술적 의의 
 * **Runtime Control:** `containerd`의 직접 제어 및 `config.toml` 최적화 경험.
 * **Advanced Networking:** Flannel 대신 **Calico**를 사용하여 엔터프라이즈급 보안 정책(Network Policy) 구현.
 * **Component Analysis:** `etcd`, `api-server` 등 Control Plane 컴포넌트의 통신 구조 이해.
