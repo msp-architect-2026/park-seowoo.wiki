@@ -45,7 +45,7 @@ Response JSON | {"response": "암호화된 결과값"}
 -- | -- | --
 인프라 (Infra) | K8s + Calico CNI | Network Policy를 통한 DB 격리 및 파드 보안
 게이트웨이 | Nginx Ingress | Rate Limiting 적용으로 AI API 비용 폭증 방지
-AI SDK | google-genai | 최신 SDK 마이그레이션을 통한 비동기 성능 최적화
+AI SDK | Groq-AI | 최신 SDK 마이그레이션을 통한 비동기 성능 최적화
 보안 (Security) | cryptography.fernet | 데이터 저장 및 전송 시 AES-256 대칭키 암호화
 
 </body></html><!--EndFragment-->
@@ -74,7 +74,7 @@ Alertmanager (Telegram): 보안 사고나 서비스 장애 발생 시 관리자�
 웹 기반 AI 서비스 연동과 실시간 트래픽 대응을 위한 보안 로직입니다.
 
 [ AI 백엔드 및 서비스 검증 ]
-FastAPI & google-genai SDK: 최신 비동기 프레임워크를 통해 웹 브라우저의 요청을 처리합니다. DDoS 방어 실험 시 실제 응답을 처리하는 엔드포인트 역할을 수행하며, 인가된 정상 요청에 대해서만 Gemini AI 답변을 안전하게 생성합니다.
+FastAPI & Groq-AI SDK: 최신 비동기 프레임워크를 통해 웹 브라우저의 요청을 처리합니다. DDoS 방어 실험 시 실제 응답을 처리하는 엔드포인트 역할을 수행하며, 인가된 정상 요청에 대해서만 Groq AI 답변을 안전하게 생성합니다.
 
 [ 심층 보안 및 데이터 보호 ]
 Calico Network Policy: 웹 서버가 공격자에게 점거당하더라도 내부 DB 파드로 위협이 확산되지 않도록 통신을 미세하게 격리(Micro-segmentation)합니다.
