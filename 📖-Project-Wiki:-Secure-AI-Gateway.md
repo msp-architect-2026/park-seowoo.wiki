@@ -8,7 +8,7 @@
 
 * Nginx Ingress가 트래픽을 수신하여 Rate Limit(비용 보호)을 체크하고 백엔드로 전달합니다.
 
-* Flask API가 최신 Gemini SDK를 통해 답변을 생성합니다.
+* Flask API가 최신 Groq SDK를 통해 답변을 생성합니다.
 
 * 생성된 답변은 즉시 Fernet(AES-256) 알고리즘으로 암호화됩니다.
 
