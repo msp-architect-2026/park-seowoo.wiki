@@ -20,17 +20,39 @@
 ## 🗺️ 전체 시스템 흐름도 (Mermaid)
 
 ```mermaid
-graph TD
-    User((사용자)) -->|HTTPS 요청| Ingress{Nginx Ingress}
-    Ingress -->|1. Rate Limit 체크| API[FastAPI Gateway]
-    API -->|2. 신원 검증| Auth[JWT/Secret]
-    API -->|3. 초고속 추론| Groq[[Groq Cloud API]]
-    Groq -->|4. 결과 반환| API
-    API -->|5. AES-256 암호화| DB[(PostgreSQL)]
-    API -->|6. 암호화 응답| User
 
+graph TD
+    %% 노드 정의
+    User((사용자))
+    Ingress{Nginx Ingress}
+    API[FastAPI Gateway]
+    Auth[JWT / Secret]
+    Groq[[Groq Cloud API]]
+    DB[(PostgreSQL)]
+
+    %% 흐름 정의
+    User -->|HTTPS 요청| Ingress
+    Ingress -->|1. Rate Limit 체크| API
+    
+    API -.->|2. 신원 검증| Auth
+    Auth -.-> API
+
+    %% 경로를 우측으로 넓게 배치하여 텍스트 겹침 방지
+    API ====>|3. 초고속 추론 요청| Groq
+    Groq ====>|4. 결과 반환| API
+    
+    API -->|5. AES-256 암호화 저장| DB
+    API -->|6. 보안 응답 반환| User
+
+    %% 스타일 및 그룹화
     subgraph "K8s Secure Cluster"
-    Ingress
-    API
-    DB
+        Ingress
+        API
+        DB
     end
+
+    %% 시각적 강조 스타일링
+    style Groq fill:#f96,stroke:#333,stroke-width:2px
+    style Ingress fill:#f95,stroke:#333
+    style API fill:#dff,stroke:#333
+    style DB fill:#eee,stroke:#333
