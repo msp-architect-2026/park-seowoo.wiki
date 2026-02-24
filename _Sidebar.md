@@ -1,4 +1,4 @@
-### 🛡️ Project Overview
+### 🛡️ 프로젝트 개요 (Project Overview)
 * **[Home](Home)** (기획 배경 및 요약)
 * **[Milestones](https://github.com/msp-architect-2026/park-seowoo/milestones)** (추진 일정 및 진척도)
 
