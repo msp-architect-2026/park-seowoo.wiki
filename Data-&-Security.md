@@ -1,10 +1,8 @@
-# 🛡️ Data & Security (암호화 명세 및 ERD)
-
-> 본 페이지는 시스템의 데이터 기밀성 유지와 무결성 보장을 위한 보안 설계 명세를 기술합니다.
+#  Data & Security (암호화 명세 및 ERD)
 
 ---
 
-## 1. 🔑 암호화 및 인증 명세 (Security Specification)
+## 1.  암호화 및 인증 명세 (Security Specification)
 
 ### A. AES-256 (Advanced Encryption Standard)
 
@@ -52,7 +50,7 @@ FastAPI JWT 미들웨어 검증
 
 ---
 
-## 2. 🗄️ 데이터베이스 설계 (ERD)
+## 2.  데이터베이스 설계 (ERD)
 
 ### 테이블 구조
 
@@ -79,7 +77,7 @@ chat_logs 테이블의 모든 프롬프트 및 응답은 암호화된 형태로 
 
 ---
 
-## 3. 🛡️ 기술적 타당성 (Technical Rationale)
+## 3.  기술적 타당성 (Technical Rationale)
 
 **Zero Trust 원칙:**
 내부망에서도 모든 데이터는 암호화되어야 한다는 원칙에 따라 설계.
@@ -96,7 +94,7 @@ Prometheus / Grafana 시각화의 정량적 근거 데이터로 활용합니다.
 
 ---
 
-## 4. 🔄 보안 레이어 전체 흐름
+## 4.  보안 레이어 전체 흐름
 ```
 외부 요청
     ↓
