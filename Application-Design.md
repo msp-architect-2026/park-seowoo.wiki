@@ -100,7 +100,7 @@ data:
 
 ---
 
-## 3. 💡 기술적 의의 (Technical Rationale)
+## 3. 기술적 의의 (Technical Rationale)
 
 **Zero Trust 실현:**
 AI 서비스 핵심 로직에 인증(JWT)과 암호화(AES-256) 계층을 직접 통합하여
