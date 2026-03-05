@@ -15,5 +15,5 @@
 * [[CI-CD Pipeline]]
 
 ### 📂 Resources
-* [[API Specification]] (인터페이스 정의)
-* [[Troubleshooting]] (기술적 이슈 해결 기록)
+* [[API Specification]] 
+* [[Troubleshooting]] 
