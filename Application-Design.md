@@ -1,10 +1,10 @@
-# 📱 Application Design (FastAPI & Groq AI 연동)
+# Application Design (FastAPI & Groq AI 연동)
 
 > 본 페이지는 시스템의 핵심 비즈니스 로직인 FastAPI 서버와 Groq AI의 연동 구조 및 보안 설계를 다룹니다.
 
 ---
 
-## 1. 🚀 비동기 기반 AI 추론 설계 (Core Logic)
+## 1.  비동기 기반 AI 추론 설계 (Core Logic)
 
 ### 아키텍처 개요
 
