@@ -56,7 +56,7 @@ data:
 
 ---
 
-## 2. 🛡️ 보안 통합 데이터 흐름 (Secure Data Flow)
+## 2.  보안 통합 데이터 흐름 (Secure Data Flow)
 
 ### 단계별 요청 처리 흐름
 ```
