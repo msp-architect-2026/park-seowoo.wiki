@@ -1,4 +1,4 @@
-# 트러블슈팅 기록 (2026-03-05)
+# 트러블슈팅 기록 (2026-03-06)
 
 ## 1. Rate Limiting 검증 중 503 응답 문제
 
@@ -270,3 +270,24 @@ deployment.yaml에서 Secret 환경변수 주입 설정을
 디버깅 시 하드코딩으로 인프라 문제와 코드 문제를
 분리해서 확인하는 방법이 효과적이었다.
 단, 디버깅 후 반드시 하드코딩을 제거해야 한다.
+
+
+## 12. K8s PersistentVolume 미설정으로 인한 DB 초기화 문제
+
+### 문제 상황
+VM을 껐다 켠 후 로그인 시 Table 'chatdb.users' doesn't exist 에러가 발생하며 서비스에 접근이 불가능했다.
+
+### 원인 분석
+
+1.MariaDB 파드가 재시작 되면서 데이터가 초기화된 경우
+2.DB 자체가 내려간 경우
+
+### 해결 과정
+kubectl get pods 로 확인한 결과 파드가 재시작된 흔적(RESTARTS: 1)을 발견했다.
+kubectl get pvc 결과 PersistentVolume이 없었음을 확인했다.
+PV/PVC를 생성하고 mariadb-deployment.yaml에 volumeMounts를 추가하여 /var/lib/mysql 디렉토리를 영구 저장소에 마운트했다.
+이후 테이블과 계정을 재생성하여 서비스를 복구했다.
+
+### 배운 점
+Kubernetes에서 DB를 운영할 때 PersistentVolume 설정이 없으면 파드 재시작 시 데이터가 모두 초기화된다.
+VM 재시작, 파드 재스케줄링 등 예상치 못한 상황에서도 데이터가 유지되려면 반드시 PV/PVC 설정이 필요하다.
