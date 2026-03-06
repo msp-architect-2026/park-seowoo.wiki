@@ -1,5 +1,5 @@
 ### 🛡️ 프로젝트 개요 (Overview)
-* [[Home]] (기획 배경 및 요약)
+* [[Home]] 
 
 ### 🏗️ 기술 설계 (Design)
 * [[System Architecture]] 
