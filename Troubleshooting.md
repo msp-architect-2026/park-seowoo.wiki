@@ -1,4 +1,4 @@
-# 트러블슈팅 기록 (2026-03-06)
+# 트러블슈팅 기록 (2026-03-09)
 
 ## 1. Rate Limiting 검증 중 503 응답 문제
 
@@ -291,3 +291,85 @@ PV/PVC를 생성하고 mariadb-deployment.yaml에 volumeMounts를 추가하여 /
 ### 배운 점
 Kubernetes에서 DB를 운영할 때 PersistentVolume 설정이 없으면 파드 재시작 시 데이터가 모두 초기화된다.
 VM 재시작, 파드 재스케줄링 등 예상치 못한 상황에서도 데이터가 유지되려면 반드시 PV/PVC 설정이 필요하다.
+
+
+## 13. Calico Node CrashLoopBackOff - 권한 부족
+
+### 문제 상황
+Calico 설치 후 calico-node 파드가 CrashLoopBackOff 상태가 됐다. 로그를 확인하니 권한 관련 에러가 발생하고 있었다.
+### 원인 분석
+calico-node 서비스 계정에 클러스터 권한이 부여되지 않아 필요한 리소스에 접근하지 못했다.
+
+### 해결 과정
+clusterrolebinding을 생성해 cluster-admin 권한을 부여했다.
+권한 부여 후 파드를 재시작하니 Running 상태로 전환됐다.
+
+### 배운 점
+Calico 같은 CNI 플러그인은 클러스터 전체 리소스에 접근해야 하기 때문에 서비스 계정에 충분한 권한이 필요하다. 설치 후 파드 로그를 먼저 확인하는 습관이 중요하다는 걸 알게 됐다.
+
+
+## 14. BIRD 프로세스 충돌
+### 문제 상황
+VM 재시작 후 calico-node 파드가 다시 CrashLoopBackOff가 됐다. 로그에 I found another BIRD running 에러가 반복됐다.
+### 원인 분석
+VM을 껐다 켜는 과정에서 이전 Calico 프로세스가 완전히 종료되지 않고 잔존해 있었다. 새로 뜨는 파드와 충돌이 발생했다.
+### 해결 과정
+잔존 프로세스를 직접 종료한 후 파드를 재시작했다.
+
+### 배운 점
+VM 재시작 후 네트워크 플러그인 관련 프로세스가 제대로 정리되지 않을 수 있다. 이런 경우 로그에서 직접 원인을 찾아 프로세스를 수동으로 정리해야 한다는 걸 알게 됐다.
+
+
+## 15. calico-kube-controllers 권한 부족
+### 문제 상황
+calico-node는 Running이 됐지만 calico-kube-controllers가 계속 CrashLoopBackOff 상태였다. 로그에 clusterinformations is forbidden 에러가 발생했다.
+### 원인 분석
+calico-node 권한만 부여했고 calico-kube-controllers 서비스 계정에는 권한을 부여하지 않았다.
+### 해결 과정
+calico-kube-controllers 서비스 계정에도 동일하게 권한을 부여했다.
+
+### 배운 점
+Calico는 calico-node와 calico-kube-controllers 두 컴포넌트가 각각 별도의 서비스 계정을 사용한다. 두 계정 모두 권한을 확인해야 한다는 걸 알게 됐다.
+
+
+## 16. GitLab Runner Docker 권한 문제
+### 문제 상황
+GitLab CI/CD 파이프라인 build 스테이지에서 docker build 명령이 실패했다. permission denied 에러가 발생했다.
+### 원인 분석
+gitlab-runner 유저가 docker 그룹에 포함되지 않아 Docker 소켓에 접근하지 못했다.
+### 해결 과정
+gitlab-runner 유저를 docker 그룹에 추가했다.
+bashsudo usermod -aG docker gitlab-runner
+### 배운 점
+Runner가 Docker를 사용하려면 해당 유저가 반드시 docker 그룹에 포함되어 있어야 한다. 권한 변경 후에는 Runner를 재시작해야 적용된다는 것도 알게 됐다.
+
+
+## 17. kubectl 접근 권한 문제
+### 문제 상황
+deploy 스테이지에서 kubectl apply 명령이 실패했다. gitlab-runner 유저로 실행 시 kubeconfig를 찾지 못했다.
+### 원인 분석
+kubeconfig 파일이 root 유저 홈 디렉토리에만 있었고 gitlab-runner 유저는 접근할 수 없었다.
+### 해결 과정
+kubeconfig를 gitlab-runner 홈 디렉토리에 복사했다.
+
+bash
+sudo cp ~/.kube/config /home/gitlab-runner/.kube/config
+sudo chown gitlab-runner /home/gitlab-runner/.kube/config
+
+### 배운 점
+CI/CD Runner가 kubectl을 사용하려면 Runner 유저 기준으로 kubeconfig 경로와 권한을 별도로 설정해야 한다는 걸 알게 됐다.
+
+
+## 18. ArgoCD k8s 폴더 인식 문제
+### 문제 상황
+ArgoCD App 생성 후 GitLab 저장소의 yaml 파일을 인식하지 못했다. Sync 시도 시 리소스가 비어있었다.
+### 원인 분석
+yaml 파일들이 루트 폴더와 여러 하위 폴더에 혼재되어 있어 ArgoCD가 경로를 제대로 인식하지 못했다.
+### 해결 과정
+배포에 필요한 yaml 파일만 k8s/ 폴더로 분리했다.
+bashmkdir k8s
+cp secure-api/*.yaml k8s/
+git add . && git commit -m "Add k8s manifests folder" && git push
+ArgoCD App의 Path를 k8s로 설정하니 정상 인식됐다.
+### 배운 점
+ArgoCD는 지정한 경로의 yaml 파일만 인식한다. 배포용 manifest 파일은 별도 폴더로 분리해서 관리하는 게 좋다는 걸 알게 됐다.
