@@ -15,5 +15,7 @@
 * [[CI-CD Pipeline]]
 
 ### 📂 Resources
-* [[API Specification]] 
+* [[Technical Docs]]
+* [[Operations]]
+* [[API Specification]]
 * [[Troubleshooting]] 
