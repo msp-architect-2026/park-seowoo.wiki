@@ -19,12 +19,12 @@
 | Slack | 실시간 알림 수신 |
 
 ### 데이터 흐름
-\```
+```
 Nginx Ingress → Prometheus (메트릭 수집)
 Promtail      → Loki (로그 수집)
 Prometheus/Loki → Grafana (시각화)
 Grafana       → Slack (보안 알림)
-\```
+```
 
 ---
 
