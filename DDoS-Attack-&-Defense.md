@@ -1,4 +1,4 @@
-# 🛡️ DDoS Attack & Defense
+#  DDoS Attack & Defense
 
 ---
 
