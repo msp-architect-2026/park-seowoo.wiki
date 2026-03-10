@@ -1,4 +1,4 @@
- 📊 Monitoring Strategy
+ Monitoring Strategy
 
 > Kubernetes 기반 보안 API 게이트웨이의 보안 위협을 실시간으로 탐지하고
 > Slack 알림을 통해 즉각 대응할 수 있는
