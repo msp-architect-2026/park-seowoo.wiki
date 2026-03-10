@@ -1,4 +1,4 @@
-# 🏗️ Infrastructure 상세 설계
+#  Infrastructure 상세 설계
 
 ---
 
