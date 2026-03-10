@@ -1,4 +1,4 @@
-# 트러블슈팅 기록 (2026-03-09)
+# 트러블슈팅 기록 (2026-03-10)
 
 ## 1. Rate Limiting 검증 중 503 응답 문제
 
@@ -373,3 +373,25 @@ git add . && git commit -m "Add k8s manifests folder" && git push
 ArgoCD App의 Path를 k8s로 설정하니 정상 인식됐다.
 ### 배운 점
 ArgoCD는 지정한 경로의 yaml 파일만 인식한다. 배포용 manifest 파일은 별도 폴더로 분리해서 관리하는 게 좋다는 걸 알게 됐다.
+
+## 19.Nginx 메트릭 이름 불일치 문제
+### 문제 상황
+Grafana Alert Rule 생성 시 nginx_ingress_controller_requests 메트릭을 사용했으나 데이터가 수집되지 않았다.
+### 원인 분석
+Nginx Ingress Controller의 메트릭 이름이 달랐다.
+### 해결 과정
+Pod 내부에서 직접 메트릭 이름을 확인했다.
+실제 메트릭 이름이 nginx_ingress_controller_nginx_process_requests_total임을 확인 후 수정하니 정상 수집됐다.
+### 배운 점
+메트릭 이름은 문서보다 Pod 내부에서 직접 확인하는게 정확하다.
+
+## 20.Grafana Alert Rules 재시작 시 초기화 문제
+###문제 상황
+Grafana Pod 재시작 후 생성했던 Alert Rules 8개가 전부 사라졌다.
+###원인 분석
+Grafana의 설정 데이터가 Pod 내부에만 저장되어 재시작 시 초기화됐다.
+###해결 과정
+Grafana DB를 직접 백업하는 방법으로 대응했다.
+###배운 점
+Self-signed 인증서 적용 시 HSTS 문제를 미리 고려해야 한다. TLS 적용은 서비스 전체 흐름을 파악한 후 단계적으로 진행해야 한다.
+
