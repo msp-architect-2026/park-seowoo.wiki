@@ -1,4 +1,4 @@
-# 🔐 JWT Auth Bypass Test
+#  JWT Auth Bypass Test
 
 > NGINX Ingress와 JWT 인증 서비스를 연동하여
 > 다양한 인증 우회 공격을 차단하는 구성을 구축하고
