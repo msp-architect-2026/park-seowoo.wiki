@@ -72,25 +72,3 @@ graph TD
 
 ---
 
-## 🔐 보안 검증 결과 요약
-
-| 테스트 항목 | 결과 |
-|------------|------|
-| SYN Flood DDoS 시뮬레이션 | ✅ 인프라 레벨 영향 실증 |
-| JWT 만료 토큰 접근 | ✅ 인증 실패 (정상 차단) |
-| JWT 잘못된 서명 토큰 접근 | ✅ 인증 실패 (정상 차단) |
-| AES-256 로그 암호화 저장 | ✅ 확인 |
-| Prometheus 메트릭 수집 | ✅ 확인 |
-| Grafana 공격 구간 시각화 | ✅ 확인 |
-
----
-
-## 📅 개발 진행 현황
-
-| Phase | 내용 | 상태 |
-|-------|------|------|
-| Phase 1 | K8s 클러스터 구축 및 Nginx Ingress 설정 | ✅ 완료 |
-| Phase 2 | FastAPI + Groq 연동 및 JWT 인증 구현 | ✅ 완료 |
-| Phase 3 | AES-256 암호화 및 PostgreSQL 연동 | ✅ 완료 |
-| Phase 4 | Prometheus + Grafana 모니터링 구축 | ✅ 완료 |
-| Phase 5 | DDoS / JWT 보안 검증 테스트 | ✅ 완료 |
