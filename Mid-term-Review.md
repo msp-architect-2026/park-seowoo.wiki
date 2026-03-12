@@ -48,8 +48,10 @@ https://drive.google.com/file/d/1rEa6DP2B_JdAQ6CEUjjUkp3N-nWWnNsK/view?usp=drive
 ### Argo CD 인프라 구성
 
 
+
 ### GitLab 파이프라인
 
+<img width="918" height="805" alt="{C87EA981-B3B7-4C57-84B6-4F1E37CED60A}" src="https://github.com/user-attachments/assets/e72a89e6-a4eb-4567-912e-b8a845ff2580" />
 
 
 ---
