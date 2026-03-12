@@ -15,6 +15,7 @@
 * [[CI-CD Pipeline]]
 
 ### 📂 Resources
+* [[Mid-term Review]]
 * [[Technical Docs]]
 * [[Operations]]
 * [[API Specification]]
