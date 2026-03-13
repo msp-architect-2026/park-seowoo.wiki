@@ -1,1 +1,2 @@
-© 2026 parkseowoo · Secure AI Gateway System
+---
+[◀ Previous](#) | [Archive](Home) | [Next ▶](System-Architecture)
