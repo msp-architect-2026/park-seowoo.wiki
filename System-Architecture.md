@@ -101,3 +101,7 @@ mariadb-service:3306           Groq Cloud API
 | limit-connections | 20 | 동시 연결 제한 |
 | auth-url | auth-service/validate | JWT 검증 연동 |
 | configuration-snippet | X-Auth-User 등 헤더 제거 | 헤더 주입 공격 방어 |
+
+
+---
+[◀ Previous](Home) | [Archive](Home) | [Next ▶](Application-Design)
