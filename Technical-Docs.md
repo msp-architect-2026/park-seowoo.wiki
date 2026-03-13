@@ -29,3 +29,8 @@
 > Fernet 알고리즘을 이용한 로그 데이터 암호화 저장
 
 [[AES-256]]
+
+
+
+---
+[◀ Previous](Mid-term-Review) | [Archive](Home) | [Next ▶](Operations)
