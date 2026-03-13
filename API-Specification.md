@@ -207,3 +207,8 @@ MariaDB에 저장된 것을 확인할 수 있다.
 
 암호화된 데이터는 U2FsdGVkX1 로 시작하는 OpenSSL Salted 포맷으로,
 올바른 키 없이는 원문 복호화가 절대 불가능하다.
+
+
+
+---
+[◀ Previous](Operations) | [Archive](Home) | [Next ▶](Troubleshooting)
