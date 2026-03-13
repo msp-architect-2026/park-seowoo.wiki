@@ -1,2 +1,2 @@
 ---
-[◀ Previous](#) | [Archive](Home) | [Next ▶](System-Architecture)
+[◀ Previous](Home) | [Archive](Home) | [Next ▶](Application-Design)
