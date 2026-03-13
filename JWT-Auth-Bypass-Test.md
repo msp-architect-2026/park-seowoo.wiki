@@ -125,3 +125,8 @@ Ingress를 하나로 구성했을 때 /login 자체도 인증 대상이 되어
 Ingress를 역할별로 분리하는 것이 중요하다는 것을 알게 됐고
 향후에는 인증이 필요한 경로와 불필요한 경로를
 설계 단계에서 미리 분리하는 것이 필요하다고 느꼈다.
+
+
+
+---
+[◀ Previous](DDoS-Attack-&-Defense) | [Archive](Home) | [Next ▶](Monitoring-Strategy)
