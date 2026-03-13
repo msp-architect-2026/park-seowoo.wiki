@@ -206,3 +206,8 @@ kubectl exec -it $(kubectl get pods | grep mariadb | head -1 | awk '{print $1}')
 - `k8s/secure-api-ingress.yaml`
 - `network-policy.yaml`
 - `alert-rules.yaml`
+
+
+
+---
+[◀ Previous](Technical-Docs) | [Archive](Home) | [Next ▶](API-Specification)
