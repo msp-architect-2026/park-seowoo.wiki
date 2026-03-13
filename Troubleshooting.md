@@ -395,3 +395,8 @@ Grafana DB를 직접 백업하는 방법으로 대응했다.
 ### 배운 점
 Self-signed 인증서 적용 시 HSTS 문제를 미리 고려해야 한다. TLS 적용은 서비스 전체 흐름을 파악한 후 단계적으로 진행해야 한다.
 
+
+
+
+---
+[◀ Previous](API-Specification) | [Archive](Home) | [Next ▶](프로젝트-이행-및-완료-보고서)
