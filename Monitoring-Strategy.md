@@ -137,3 +137,8 @@ DB 백업 및 복구 방법을 별도로 정리해두었다.
 ```bash
 kubectl cp ~/secure-api-project/grafana-backup/grafana.db monitoring/$(kubectl get pods -n monitoring | grep prometheus-stack-grafana | grep Running | head -1 | awk '{print $1}'):/var/lib/grafana/grafana.db
 ```
+
+
+
+---
+[◀ Previous](JWT-Auth-Bypass-Test) | [Archive](Home) | [Next ▶](CI-CD-Pipeline)
