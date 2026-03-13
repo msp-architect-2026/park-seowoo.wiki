@@ -185,3 +185,7 @@ L7 레벨 보안만으로는 L4 공격을 막을 수 없다는 것을
 향후에는 iptables와 Calico GlobalNetworkPolicy를
 함께 적용하여 L4 레벨부터 방어하는 구조를
 구성할 예정이다.
+
+
+---
+[◀ Previous](Data-&-Security) | [Archive](Home) | [Next ▶](JWT-Auth-Bypass-Test)
