@@ -87,3 +87,8 @@ ArgoCD가 GitLab 저장소의 `k8s` 폴더를 감지하여
 
 - `.gitlab-ci.yml`
 - `k8s/*.yaml`
+
+
+
+---
+[◀ Previous](Monitoring-Strategy) | [Archive](Home) | [Next ▶](Mid-term-Review)
